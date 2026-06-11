@@ -11,26 +11,43 @@
     app:strokeWidth="0dp"
     app:strokeColor="@color/design_default_color_primary">
 
-    <LinearLayout
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <ImageView
+                android:id="@+id/imgIngredient"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:scaleType="centerInside"
+                android:src="@mipmap/ic_launcher" />
+
+            <TextView
+                android:id="@+id/txtIngredientName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="שם הרכיב"
+                android:textColor="#000000"
+                android:textSize="16sp" />
+        </LinearLayout>
 
         <ImageView
-            android:id="@+id/imgIngredient"
-            android:layout_width="80dp"
-            android:layout_height="80dp"
-            android:scaleType="centerInside"
-            android:src="@mipmap/ic_launcher" /> <TextView
-        android:id="@+id/txtIngredientName"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:fontFamily="sans-serif-medium"
-        android:text="שם הרכיב"
-        android:textColor="#FFFFFF"
-        android:textSize="16sp" />
-    </LinearLayout>
+            android:id="@+id/imgCheck"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_check_thin"
+            android:layout_gravity="top|end"
+            android:layout_margin="8dp"
+            android:visibility="gone"
+            app:tint="#4CAF50" />
+    </FrameLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -19,6 +19,18 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <TextView
+        android:id="@+id/tvSelectionCount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="4dp"
+        android:text="נבחרו: 0 רכיבים"
+        android:textColor="#666666"
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        app:layout_constraintStart_toStartOf="parent" />
+
     <ImageView
         android:id="@+id/ivLogout"
         android:layout_width="wrap_content"
@@ -31,6 +43,16 @@
         app:tint="#D32F2F" />
 
     <ImageView
+        android:id="@+id/ivMyRecipes"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:src="@drawable/ic_book_thin"
+        android:layout_marginEnd="16dp"
+        app:layout_constraintEnd_toStartOf="@id/ivHistory"
+        app:layout_constraintTop_toTopOf="@id/ivLogout"
+        app:layout_constraintBottom_toBottomOf="@id/ivLogout" />
+
+    <ImageView
         android:id="@+id/ivHistory"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -41,16 +63,30 @@
         app:layout_constraintBottom_toBottomOf="@id/ivLogout"
         app:tint="#6200EE" />
 
+    <androidx.appcompat.widget.SearchView
+        android:id="@+id/searchView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginHorizontal="16dp"
+        android:background="@drawable/rounded_image"
+        android:elevation="2dp"
+        app:iconifiedByDefault="false"
+        app:queryHint="חפש רכיב..."
+        app:layout_constraintTop_toBottomOf="@id/tvSelectionCount"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvIngredients"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="8dp"
         android:padding="8dp"
         app:layout_constraintBottom_toTopOf="@id/btnFindRecipes"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+        app:layout_constraintTop_toBottomOf="@id/searchView" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnFindRecipes"
@@ -62,5 +98,16 @@
         app:cornerRadius="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
         android:backgroundTint="#4CAF50"/>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAddRecipe"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="24dp"
+        android:src="@android:drawable/ic_input_add"
+        app:backgroundTint="#6200EE"
+        app:layout_constraintBottom_toTopOf="@id/btnFindRecipes"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:tint="#FFFFFF" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
